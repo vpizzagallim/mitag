@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar la extensión · Mi TAG</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#0a0c10;color:#e6e9ee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.55}
+main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#8b95a3;margin:28px 0 10px;font-weight:500}
+p,li{color:#c4cbd5;font-size:15px}
+ol{padding-left:22px}
+li{margin:8px 0}
+code{background:#1a1f27;border-radius:6px;padding:1px 6px;font-size:13px}
+a{color:#38bdf8}
+.card{background:#12161c;border:1px solid #262c36;border-radius:14px;padding:14px 16px;margin:12px 0}
+.btn{display:inline-block;background:#38bdf8;color:#04121c;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 16px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Volver a Mi TAG</a></p>
+  <h1>Instalar la extensión</h1>
+  <p>La extensión es la parte de Mi TAG que entra a los portales de las autopistas con tu sesión y lee tus pasadas. Funciona en Chrome, Edge o Brave de tu computador.</p>
+
+  <div class="card" id="tienda" hidden>
+    <p style="margin:0">Instálala desde la tienda oficial:</p>
+    <a class="btn" id="lnkTienda" href="#">Agregar a Chrome</a>
+  </div>
+
+  <h2>Instalación manual (mientras está en revisión)</h2>
+  <ol>
+    <li>Descarga <a href="mitag-extension.zip">mitag-extension.zip</a> y descomprímelo en una carpeta que no vayas a borrar.</li>
+    <li>En Chrome abre <code>chrome://extensions</code> (en Edge, <code>edge://extensions</code>).</li>
+    <li>Activa el <b>Modo de desarrollador</b> (arriba a la derecha).</li>
+    <li>Aprieta <b>Cargar descomprimida</b> y elige la carpeta del paso 1.</li>
+    <li>Vuelve a <a href="./">Mi TAG</a> y aprieta <b>Actualizar</b>.</li>
+  </ol>
+
+  <h2>Qué hace y qué no</h2>
+  <div class="card">
+    <p style="margin-top:0">✓ Abre cada portal; si no tienes sesión, te pide que inicies sesión tú, en el portal oficial.</p>
+    <p>✓ Lee tus pasadas y boletas de los últimos 6 meses y se las pasa a Mi TAG, que las guarda en tu navegador.</p>
+    <p>✕ No guarda ni ve tus claves.</p>
+    <p>✕ No paga ni modifica nada en tus cuentas.</p>
+    <p style="margin-bottom:0">✕ No envía tus datos a ningún servidor (salvo que vincules el celular, y en ese caso van cifrados con una llave que solo tienen tus equipos).</p>
+  </div>
+
+  <h2>Portales que lee</h2>
+  <p>Costanera (Costanera Norte, Nororiente, Acceso Vial AMB), Autopase (Autopista Central, Nueva Aconcagua, Los Libertadores), Vespucio Norte (con Túnel San Cristóbal), AVO (Vespucio Oriente) y RutaPass (Ruta 78).</p>
+</main>
+<script src="config.js"></script>
+<script>
+  const u = window.MITAG_CONFIG && MITAG_CONFIG.tiendaUrl;
+  if (u) { document.getElementById('tienda').hidden = false; document.getElementById('lnkTienda').href = u; }
+</script>
+</body>
+</html>
