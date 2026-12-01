@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Mi TAG",
+  "short_name": "Mi TAG",
+  "version": "0.1.0",
+  "description": "Lee tus pasadas y boletas de las autopistas de Santiago desde sus portales, con tu propia sesión, y las muestra en Mi TAG.",
+  "homepage_url": "https://vpizzagallim.github.io/mitag/",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Abrir Mi TAG",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.costaneranorte.cl/*",
+    "https://www.autopase.cl/*",
+    "https://www.vespucionorte.cl/*",
+    "https://www.avo.cl/*",
+    "https://oficina-virtual.rutapass.cl/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vpizzagallim.github.io/mitag/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
