@@ -1,0 +1,10 @@
+name = "mitag-sync"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://TU-USUARIO.github.io"
+
+[[kv_namespaces]]
+binding = "MITAG"
+id = "PEGA_AQUI_EL_ID_DEL_KV"
